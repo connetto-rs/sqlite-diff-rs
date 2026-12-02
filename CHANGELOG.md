@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Breaking
+
+The `pg-walstream` feature depends on `pg_walstream` 0.11, whose `ChangeEvent`, `EventType`, `ColumnValue`, `RowData`, `Lsn`, `ReplicaIdentity` and `Oid` the `pg_walstream` module re-exports and whose `LogicalReplicationMessage`, `ColumnData`, `ColumnInfo` and `TupleData` the `pg_walstream_reverse` module re-exports, so a consumer digesting its own `pg_walstream` events or encoding the messages `pg_walstream_reverse` builds moves to 0.11 with it.
+
 ## 0.20.1
 
 ### Added
